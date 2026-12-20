@@ -5,7 +5,7 @@ edition = "2024"
 authors = ["@ssrlive"]
 description = "A proxy protocol that attempts to mitigate the TLS in TLS fingerprinting problem"
 license = "MIT"
-repository = "https://github.com/ssrlive/anytls-rs"
+repository = "https://github.com/break-gfw/anytls-rs"
 keywords = ["proxy", "tls", "privacy", "networking"]
 categories = ["network-programming", "command-line-utilities"]
 
@@ -103,7 +103,7 @@ md-5 = { version = "0.11.0", optional = true }
 method_name = { version = "0.3.4", default-features = false, features = [
     "unstable",
 ] }
-notify = { version = "9.0.0", optional = true }
+notify = { version = "9.0.1", optional = true }
 percent-encoding = { version = "2.3.2", optional = true }
 rand = { version = "0.10.5", optional = true }
 rcgen = { version = "0.14.12", optional = true }
@@ -119,22 +119,22 @@ serde_json = { version = "1.0.157", optional = true }
 shlex = { version = "2.0.1", optional = true }
 sha2 = { version = "0.11.3", optional = true }
 socks-hub = { version = "0.2.13", default-features = false, optional = true }
-socks5-impl = { version = "0.10.3", features = [
+socks5-impl = { version = "0.10.4", features = [
     "server",
     "serde",
 ], optional = true }
-tokio = { version = "1.54.2", default-features = false, optional = true }
+tokio = { version = "1.55.0", default-features = false, optional = true }
 tokio-rustls = { version = "0.26.6", optional = true }
 tokio-util = { version = "0.7.20", features = ["rt"], optional = true }
 url = { version = "2.5.9", features = ["serde"], optional = true }
-uuid = { version = "1.29.3", features = ["serde", "v4"], optional = true }
+uuid = { version = "1.30.0", features = ["serde", "v4"], optional = true }
 x509-parser = { version = "0.18.1", optional = true }
 
 [target.'cfg(unix)'.dependencies]
-libc = { version = "0.2.191", optional = true }
+libc = { version = "0.2.192", optional = true }
 
 [dev-dependencies]
-tokio = { version = "1.54.2", default-features = false, features = [
+tokio = { version = "1.55.0", default-features = false, features = [
     "io-util",
     "macros",
     "rt",
