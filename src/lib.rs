@@ -1,4 +1,4 @@
-#[cfg(target_os = "android")]
+#[cfg(all(target_os = "android", feature = "ffi"))]
 pub mod android;
 #[cfg(any(feature = "client", feature = "server"))]
 mod cli;

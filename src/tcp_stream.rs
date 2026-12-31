@@ -9,6 +9,7 @@ pub(crate) async fn tokio_create(addr: std::net::SocketAddr) -> std::io::Result<
         };
 
         use std::os::fd::AsRawFd;
+        #[cfg(all(target_os = "android", feature = "ffi"))]
         crate::android::protect_socket(socket.as_raw_fd()).map_err(std::io::Error::other)?;
         socket.connect(addr).await
     }

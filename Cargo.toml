@@ -24,7 +24,7 @@ required-features = ["client", "relay", "ctrlc2"]
 
 [features]
 default = ["client", "server", "relay", "ctrlc2", "ffi", "panel-sync"]
-ffi = ["client", "relay"]
+ffi = ["client", "relay", "dep:jni"]
 core = ["dep:md-5", "dep:rand", "dep:sha2", "dep:uuid"]
 async = ["core", "dep:tokio", "tokio/io-util"]
 runtime = ["async", "dep:log", "dep:tokio-util", "tokio/sync", "tokio/time"]
@@ -134,7 +134,7 @@ x509-parser = { version = "0.18.1", optional = true }
 libc = { version = "0.2.192", optional = true }
 
 [target.'cfg(target_os = "android")'.dependencies]
-jni = { version = "0.22.5", default-features = false }
+jni = { version = "0.22.5", default-features = false, optional = true }
 
 [dev-dependencies]
 tokio = { version = "1.55.1", default-features = false, features = [
