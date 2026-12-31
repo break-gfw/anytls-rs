@@ -680,7 +680,7 @@ async fn dial(
     let mn = method_name_unstable!();
     use std::io::Error;
     let addresses = server.resolve_using_tokio().await?.collect::<Vec<_>>();
-    let tcp = TcpStream::connect(&addresses[..]).await?;
+    let tcp = crate::tcp_stream::tokio_create_many(&addresses).await?;
     let _ = tcp.set_nodelay(true);
     log::trace!("{mn} -- connecting to AnyTLS server {server}");
     let name = match sni {

@@ -1,3 +1,5 @@
+#[cfg(target_os = "android")]
+pub mod android;
 #[cfg(any(feature = "client", feature = "server"))]
 mod cli;
 #[cfg(feature = "client")]
@@ -16,6 +18,8 @@ mod panel_sync;
 pub mod relay;
 #[cfg(feature = "runtime")]
 mod runtime;
+#[cfg(all(feature = "client", feature = "relay"))]
+mod tcp_stream;
 #[cfg(feature = "client")]
 mod traffic_status;
 #[cfg(feature = "uot")]
